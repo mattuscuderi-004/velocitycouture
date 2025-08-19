@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Couture - Moda Urbana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .marquee {
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .product-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+        .cart-transition {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-['Montserrat'] bg-gray-100">
+    <!-- Banner superior animado -->
+    <div class="bg-black text-white py-2 overflow-hidden">
+        <div class="marquee flex">
+            <span class="px-4 font-bold">🚨 10% DE DESCUENTO CON TRANSFERENCIA   |   ✈️ ENVÍO GRATIS A PARTIR DE $100,000   |   🚨 10% DE DESCUENTO CON TRANSFERENCIA   |   ✈️ ENVÍO GRATIS A PARTIR DE $100,000</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0f665f62-0570-473f-a0b7-f035ea0fb4ff.png" alt="Logo de Velocity Couture en letras blancas sobre fondo negro" class="h-12">
+            </div>
+            
+            <!-- Menú principal -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-900 hover:text-black font-medium">Inicio</a>
+                
+                <!-- Menú desplegable Productos -->
+                <div class="dropdown relative">
+                    <button class="text-gray-900 hover:text-black font-medium focus:outline-none">Productos ▼</button>
+                    <div class="dropdown-menu absolute hidden bg-white mt-2 py-2 w-48 rounded-md shadow-lg z-50">
+                        <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" onclick="filterProducts('remeras')">Remeras</a>
+                        <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" onclick="filterProducts('gorras')">Gorras</a>
+                    </div>
+                </div>
+                
+                <a href="#" class="text-gray-900 hover:text-black font-medium">Quiénes Somos</a>
+            </nav>
+            
+            <!-- Menú móvil -->
+            <button class="md:hidden text-gray-900" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            
+            <!-- Iconos de usuario y carrito -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menú móvil desplegable -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white py-2 px-4">
+            <a href="#" class="block py-2 text-gray-900 border-b border-gray-100">Inicio</a>
+            
+            <div onclick="toggleProductsMenu()" class="cursor-pointer py-2 text-gray-900 border-b border-gray-100 flex justify-between items-center">
+                <span>Productos</span>
+                <span>▼</span>
+            </div>
+            
+            <div id="products-menu" class="hidden pl-4">
+                <a href="#" class="block py-2 text-gray-600 border-b border-gray-100" onclick="filterProducts('remeras')">Remeras</a>
+                <a href="#" class="block py-2 text-gray-600 border-b border-gray-100" onclick="filterProducts('gorras')">Gorras</a>
+            </div>
+            
+            <a href="#" class="block py-2 text-gray-900 border-b border-gray-100">Quiénes Somos</a>
+        </div>
+    </header>
+
+    <!-- Banner principal -->
+    <div class="relative bg-gray-900 text-white">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/07c23cf5-63c5-4b1a-b496-45034eedb83d.png" alt="Modelo vistiendo nueva colección de Velocity Couture en ambiente urbano con tonos otoñales" class="w-full h-auto max-h-[600px] object-cover opacity-70">
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">VELOCITY COUTURE</h1>
+            <p class="text-xl md:text-2xl max-w-2xl">Moda urbana que combina estilo y comodidad</p>
+            <a href="#productos" class="mt-6 bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition">Ver colección</a>
+        </div>
+    </div>
+
+    <!-- Filtros de productos -->
+    <div id="productos" class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold mb-8 text-center">NUESTROS PRODUCTOS</h2>
+        
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="filterProducts('remeras')" class="px-6 py-2 bg-black text-white rounded-full">Remeras</button>
+            <button onclick="filterProducts('gorras')" class="px-6 py-2 bg-white text-black border border-black rounded-full">Gorras</button>
+            
+            <!-- Filtros de remeras (ocultos inicialmente) -->
+            <div id="t-shirt-filters" class="hidden flex-wrap gap-4">
+                <button onclick="filterTshirts('ultimo-drop')" class="px-4 py-2 bg-gray-800 text-white rounded-full text-sm">Último Drop</button>
+                <button onclick="filterTshirts('stock')" class="px-4 py-2 bg-white text-gray-800 border border-gray-800 rounded-full text-sm">Stock</button>
+            </div>
+        </div>
+        
+        <!-- Productos -->
+        <div id="products-container" class="grid product-grid gap-8">
+            <!-- Productos se cargarán aquí -->
+        </div>
+    </div>
+
+    <!-- Carrito de compras (oculto inicialmente) -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-1/3 lg:w-1/4 bg-white shadow-lg transform translate-x-full cart-transition z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Tu Carrito</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="space-y-4">
+                <!-- Los items del carrito aparecerán aquí -->
+                <p class="text-gray-500">Tu carrito está vacío</p>
+            </div>
+            
+            <div id="cart-summary" class="mt-8 border-t pt-4 hidden">
+                <div class="flex justify-between mb-2">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0</span>
+                </div>
+                <div class="flex justify-between mb-4">
+                    <span>Envío:</span>
+                    <span id="shipping">$0</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                    <span>Total:</span>
+                    <span id="total">$0</span>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-medium mb-2">Medios de pago</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" checked class="mr-2" value="transfer">
+                            <span>Transferencia bancaria (10% descuento)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" class="mr-2" value="card">
+                            <span>Tarjeta de crédito/débito</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" class="mr-2" value="cash">
+                            <span>Efectivo en puntos de pago</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button onclick="checkout()" class="w-full bg-black text-white py-3 mt-6 rounded-full font-bold hover:bg-gray-800 transition">Finalizar compra</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Velocity Couture</h3>
+                    <p>Moda urbana diseñada para quienes buscan estilo, comodidad y actitud.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contacto</h3>
+                    <p>contacto@velocitycouture.com</p>
+                    <p>+54 11 1234-5678</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Seguinos</h3>
+                    <div class="flex space-x-4">
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b48d24eb-4c13-4ccc-9e71-7154fbf70621.png" alt="Icono Instagram" class="h-8"></a>
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db7f9c32-4ec9-4c98-b1b7-1d05c6dd99bc.png" alt="Icono Facebook" class="h-8"></a>
+                        <a href="#"><img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28e41959-da02-49ef-b60d-3138d01630e8.png" alt="Icono Twitter" class="h-8"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>© 2024 Velocity Couture. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de productos
+        const products = [
+            {
+                id: 1,
+                name: 'Remera Black Edition',
+                price: 25000,
+                category: 'remeras',
+                type: 'ultimo-drop',
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ceddf973-2999-4210-8e0b-1ae7536ed1c7.png',
+                alt: 'Remera negra básica con logo minimalista de Velocity Couture en el pecho'
+            },
+            {
+                id: 2,
+                name: 'Remera Urban White',
+                price: 22000,
+                category: 'remeras',
+                type: 'stock',
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/42fce400-8738-46bd-a677-a723a67bfb8c.png',
+                alt: 'Remera blanca con diseño urbano en la espalda y logo pequeño al frente'
+            },
+            {
+                id: 3,
+                name: 'Gorra Velocity',
+                price: 15000,
+                category: 'gorras',
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d09b23a9-5668-4887-8b2d-6911d2312351.png',
+                alt: 'Gorra negra ajustable con logo bordado de Velocity Couture'
+            },
+            {
+                id: 4,
+                name: 'Remera Graphic Drop',
+                price: 28000,
+                category: 'remeras',
+                type: 'ultimo-drop',
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6ec3f1f4-a477-4307-86e9-ee57dfaef209.png',
+                alt: 'Remera gris claro con diseño gráfico urbano exclusivo de última colección'
+            },
+            {
+                id: 5,
+                name: 'Gorra Limited Edition',
+                price: 18000,
+                category: 'gorras',
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5b97babe-4760-4bc6-ae3d-3055e9c84448.png',
+                alt: 'Gorra azul oscuro con detalles bordados y etiqueta de edición limitada'
+            },
+            {
+                id: 6,
+                name: 'Remera Essential',
+                price: 20000,
+                category: 'remeras',
+                type: 'stock',
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3e07bd8f-0faf-4b9a-8384-ad3b130b1bd8.png',
+                alt: 'Remera básica color hueso con pequeño logo en el pecho, diseño esencial'
+            }
+        ];
+
+        // Carrito
+        let cart = [];
+        
+        // Mostrar productos al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts(products);
+            loadCart();
+        });
+        
+        // Mostrar productos
+        function displayProducts(productsToDisplay) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            productsToDisplay.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition';
+                productElement.innerHTML = `
+                    <img src="${product.image}" alt="${product.alt}" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">${product.name}</h3>
+                        <p class="text-gray-900 font-bold mb-4">$${product.price.toLocaleString('es-AR')}</p>
+                        <button onclick="addToCart(${product.id})" class="w-full bg-black text-white py-2 rounded-full hover:bg-gray-800 transition">
+                            Agregar al carrito
+                        </button>
+                    </div>
+                `;
+                container.appendChild(productElement);
+            });
+        }
+        
+        // Filtrar productos por categoría
+        function filterProducts(category) {
+            if (category === 'remeras') {
+                document.getElementById('t-shirt-filters').classList.remove('hidden');
+                document.getElementById('t-shirt-filters').classList.add('flex');
+            } else {
+                document.getElementById('t-shirt-filters').classList.add('hidden');
+                document.getElementById('t-shirt-filters').classList.remove('flex');
+            }
+            
+            if (category === 'all') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+        }
+        
+        // Filtrar remeras por tipo
+        function filterTshirts(type) {
+            const filtered = products.filter(p => p.category === 'remeras' && p.type === type);
+            displayProducts(filtered);
+        }
+        
+        // Carrito: mostrar/ocultar
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.toggle('translate-x-full');
+            cartSidebar.classList.toggle('translate-x-0');
+        }
+        
+        // Carrito: agregar producto
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            saveCart();
+            updateCartUI();
+            toggleCart(); // Mostrar el carrito al agregar un producto
+        }
+        
+        // Carrito: actualizar cantidad
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            
+            saveCart();
+            updateCartUI();
+        }
+        
+        // Carrito: guardar en localStorage
+        function saveCart() {
+            localStorage.setItem('velocity-couture-cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+        
+        // Carrito: cargar desde localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('velocity-couture-cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartUI();
+                updateCartCount();
+            }
+        }
+        
+        // Carrito: actualizar la interfaz
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500">Tu carrito está vacío</p>';
+                cartSummary.classList.add('hidden');
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex justify-between items-center border-b pb-4';
+                itemElement.innerHTML = `
+                    <div class="flex items-center">
+                        <img src="${item.image}" alt="${item.alt}" class="w-16 h-16 object-cover mr-4">
+                        <div>
+                            <h4 class="font-medium">${item.name}</h4>
+                            <p class="text-sm text-gray-600">$${item.price.toLocaleString('es-AR')}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="text-gray-500 px-2">-</button>
+                        <span class="mx-2">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="text-gray-500 px-2">+</button>
+                    </div>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+            
+            // Calcular envío (gratis a partir de $100,000)
+            const shipping = subtotal >= 100000 ? 0 : 5000;
+            const total = subtotal + shipping;
+            
+            // Aplicar 10% de descuento si se selecciona transferencia
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const discount = paymentMethod === 'transfer' ? subtotal * 0.1 : 0;
+            
+            document.getElementById('subtotal').textContent = `$${(subtotal - discount).toLocaleString('es-AR')}`;
+            document.getElementById('shipping').textContent = shipping === 0 ? 'Gratis' : `$${shipping.toLocaleString('es-AR')}`;
+            document.getElementById('total').textContent = `$${(total - discount).toLocaleString('es-AR')}`;
+            
+            if (discount > 0) {
+                const discountElement = document.createElement('div');
+                discountElement.className = 'flex justify-between text-green-500 mb-2';
+                discountElement.innerHTML = `
+                    <span>Descuento (10% transferencia):</span>
+                    <span>-$${discount.toLocaleString('es-AR')}</span>
+                `;
+                cartItems.appendChild(discountElement);
+            }
+            
+            cartSummary.classList.remove('hidden');
+        }
+        
+        // Actualizar contador del carrito
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+        
+        // Finalizar compra
+        function checkout() {
+            alert('¡Gracias por tu compra en Velocity Couture! Pronto recibirás un email con los detalles.');
+            cart = [];
+            saveCart();
+            updateCartUI();
+            toggleCart();
+        }
+        
+        // Toggle menú móvil
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        
+        // Toggle submenú de productos en móvil
+        function toggleProductsMenu() {
+            document.getElementById('products-menu').classList.toggle('hidden');
+        }
+        
+        // Actualizar total cuando cambia el método de pago
+        document.querySelectorAll('input[name="payment"]').forEach(radio => {
+            radio.addEventListener('change', updateCartUI);
+        });
+    </script>
+</body>
+</html>
+
